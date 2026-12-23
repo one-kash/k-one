@@ -64,9 +64,9 @@ body{
 .sub .slash{color:var(--fg-3)}
 
 /* commit graph ------------------------------------------------------------
-   Two lanes, like `git log --graph`: main (SAP & cloud: books, newsletter) on
-   the left, the oss branch (paper, OneKash Labs) on the right. oss forks from
-   the first book and merges into abapctl at HEAD. Lane centres sit at x=10px
+   Two lanes, like `git log --graph`: main (Cloud CVEs, Kashmos, newsletter,
+   books) on the left, the oss branch (paper, devloop, MCP) on the right. oss
+   forks from the first book and merges into abapctl; HEAD is the top entry. Lane centres sit at x=10px
    and x=32px, and each node's centre 11px below the top of its row; the merge
    and fork curves are SVG paths drawn to those same coordinates. */
 .log{font-family:var(--mono);list-style:none}
@@ -75,7 +75,8 @@ body{
 .log li::before,.log li::after{content:'';position:absolute;top:0;bottom:0;width:2px;background:var(--rail)}
 .log li::before{left:9px}
 .log li::after{left:31px}
-.log li.merge::before{top:11px}
+.log li:first-child::before{top:11px}
+.log li:has(~ .merge)::after{display:none}     /* above the merge there is only main */
 .log li.merge::after{top:33px}                 /* oss lane starts where the merge curve ends */
 .log li:has(+ .fork)::after{bottom:12px}       /* ...and stops where the fork curve begins */
 .log li.fork::before{bottom:auto;height:11px}
@@ -90,7 +91,7 @@ body{
 }
 .on-oss .commit::before{left:27px}
 .solo .commit{padding-left:34px}
-/* merge (HEAD) and fork (first book) curves */
+/* merge (abapctl) and fork (first book) curves */
 .merge .commit::after,.fork .commit::after{content:'';position:absolute;left:0;width:34px;height:24px;background:no-repeat}
 .merge .commit::after{top:10px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='24'%3E%3Cpath d='M10 1C24 1 32 7 32 17V24' fill='none' stroke='%232E3534' stroke-width='2'/%3E%3C/svg%3E")}
@@ -103,7 +104,8 @@ body{
 /* Each hash carries its item's accent: a callback to the old brand-colored buttons. */
 .hash{flex-shrink:0;font:500 .84rem/1.5 var(--mono);color:var(--brass)}
 .hash--abapctl{color:#45C2AD}   /* teal: the flagship CLI */
-.hash--onekash{color:#63C98A}   /* green: open source */
+.hash--cloudcve{color:#63C98A}  /* green: patched */
+.hash--kashmos{color:#B99CE8}   /* mauve: night sky */
 .hash--paper{color:#F4B740}     /* gold: research */
 .hash--devloop{color:#E58BC4}   /* pink: agent dev workflow */
 .hash--mcp{color:#F2706A}       /* red: calendar */
